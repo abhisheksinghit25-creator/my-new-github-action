@@ -1,0 +1,11 @@
+name: push Workflow
+on:
+  push:
+    branches:
+      - main
+  jobs:
+    test:
+      runs-on: ubuntu-latest
+      steps:
+        - name: Welcome
+          run: echo "workflow started by Push"
