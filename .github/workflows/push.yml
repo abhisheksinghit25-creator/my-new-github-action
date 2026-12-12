@@ -1,11 +1,18 @@
-name: push Workflow
+
+name: Push Workflow
+
 on:
   push:
     branches:
       - main
+
 jobs:
   test:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Welcome
-        run: echo "workflow started by Push"
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Show Files
+        run: ls
