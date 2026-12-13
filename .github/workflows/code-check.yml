@@ -1,0 +1,36 @@
+name: Code Check workflow
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  code-chech:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: action/checkout@v4
+
+      - name: Show all files
+        run: Is
+
+      - name: Show HTML Code
+        run: cat index.html
+
+      - name: show CSS Code
+        run: cat style.css
+
+      - name: Check HTML File
+        run: test -f index.html && echo "HTML file is found"
+      - name: CHECK CSS File
+        run: test -f style.css && echo "CSS file is found"
+
+      - name: Check HTML Heading
+        run: grep -q "<h1>" index.html && echo "Heading found"
+
+      - name: Check CSS Background
+        run: grep -q "background" style.css && echo "Background found"
+
+      - name: Workflow Completed
+        run: echo "All Code Checks Completed Successfully"
